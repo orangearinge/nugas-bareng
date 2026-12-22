@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ChevronRight } from 'lucide-react'
 import Image from 'next/image'
-import { SignedIn, SignedOut, SignInButton } from '@clerk/nextjs'
+import { Show, SignInButton } from '@clerk/nextjs'
 
 export default function HeroSection() {
     return (
@@ -22,7 +22,7 @@ export default function HeroSection() {
                     <h1 className="text-white mt-8 max-w-2xl text-balance text-5xl md:text-6xl lg:mt-16 xl:text-7xl ">Cara baru untuk hidup <span className='italic'>sehat</span></h1>
                     <p className=" text-white mt-8 max-w-xl text-balance text-lg">Hidup sehat lebih mudah dengan asisten cerdas yang memahami tubuhmu.</p>
                     <div className="mt-12 flex flex-col items-center justify-center gap-2 sm:flex-row lg:justify-start">
-                        <SignedOut>
+                        <Show when="signed-out">
                             <SignInButton mode='modal' forceRedirectUrl={"/onboarding"}>
                                 <Button
                                     size="lg"
@@ -34,8 +34,8 @@ export default function HeroSection() {
                                 </Button>
                             </SignInButton>
 
-                        </SignedOut>
-                        <SignedIn>
+                        </Show>
+                        <Show when="signed-in">
                             <Button
                                 asChild
                                 size="lg"
@@ -47,7 +47,7 @@ export default function HeroSection() {
                                 </Link>
                             </Button>
 
-                        </SignedIn>
+                        </Show>
                     </div>
                 </div>
             </div>

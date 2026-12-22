@@ -7,8 +7,7 @@ import React from 'react'
 import { cn } from '@/lib/utils'
 import {
     SignInButton,
-    SignedIn,
-    SignedOut,
+    Show,
     UserButton,
 } from '@clerk/nextjs'
 import { ModeToggle } from './mode-toggle'
@@ -102,7 +101,7 @@ export const HeroHeader = () => {
                             <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
                                 <ModeToggle className={cn("hidden md:flex", !isScrolled && "text-white", isNotLanding && "text-foreground ")} />
                                 <ModeToggle className="md:hidden" />
-                                <SignedOut>
+                                <Show when="signed-out">
                                     <SignInButton mode='modal' forceRedirectUrl={"/onboarding"}>
                                         <Button
                                             size="lg"
@@ -118,8 +117,8 @@ export const HeroHeader = () => {
                                             Masuk
                                         </Button>
                                     </SignInButton>
-                                </SignedOut>
-                                <SignedIn>
+                                </Show>
+                                <Show when="signed-in">
                                     <Button
                                         size="lg"
                                         asChild
@@ -137,7 +136,7 @@ export const HeroHeader = () => {
                                         </Link>
                                     </Button>
                                     <UserButton />
-                                </SignedIn>
+                                </Show>
                                 {/* <Select>
                                     <SelectTrigger showChevron={false} size="sm">
                                         <Languages className={cn(isScrolled ? 'text-foreground' : 'text-white')} />
